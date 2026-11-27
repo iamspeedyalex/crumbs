@@ -1,0 +1,7 @@
+{
+  "name": "crumbs-duck",
+  "version": "0.1.0",
+  "description": "A rubber duck debugging companion for your terminal. Early version: Crumbs says hi.",
+  "bin": { "crumbs": "index.js" },
+  "license": "MIT"
+}
