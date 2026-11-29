@@ -7,5 +7,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iamspeedyalex/crumbs.git"
-  }
+  },
+  "keywords": ["rubber-duck", "rubber-duck-debugging", "debugging", "terminal", "cli", "tui", "duck", "developer-tools"]
 }
