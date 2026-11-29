@@ -114,7 +114,7 @@ One line per decision, with the reason when reasonable to share. Newest at the b
 
 - **The line bank is the main source of everything Crumbs says.** Community line packs are welcome and would help, but a small project can't count on a community, so Crumbs has to succeed without them.
 
-- **The line bank covers every situation first, then grows. Each situation in each mode (a failed command, a commit, being idle) gets lines that fit before any one situation gets lots of them. After that, more lines keep repeats rare.
+- **The line bank covers every situation first, then grows.** Each situation in each mode (a failed command, a commit, being idle) gets lines that fit before any one situation gets lots of them. After that, more lines keep repeats rare.
 
 - **The three modes stay as the starter set.** They cover three needs: help me think (Socratic), keep me going (Cheerleader) and make it less painful (Dry and sarcastic). Each new mode adds about 500 lines, so one or two more may come later, rarely.
 
