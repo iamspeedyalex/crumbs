@@ -1,12 +1,23 @@
 {
   "name": "crumbs-duck",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A rubber duck debugging companion for your terminal. Early version: Crumbs says hi.",
-  "bin": { "crumbs": "index.js" },
+  "bin": {
+    "crumbs": "index.js"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iamspeedyalex/crumbs.git"
   },
-  "keywords": ["rubber-duck", "rubber-duck-debugging", "debugging", "terminal", "cli", "tui", "duck", "developer-tools"]
+  "keywords": [
+    "rubber-duck",
+    "rubber-duck-debugging",
+    "debugging",
+    "terminal",
+    "cli",
+    "tui",
+    "duck",
+    "developer-tools"
+  ]
 }
