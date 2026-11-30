@@ -1,18 +1,18 @@
 # Decisions
 
-One line per decision, with the reason when reasonable to share. Newest at the bottom.
+The choices behind Crumbs and, where it helps, why they were made. Grouped by date, newest at the bottom.
 
 ## 2026-11-25
 
 - **Rubber ducking is the core.** Crumbs helps people think through problems themselves, so it asks questions instead of giving answers.
 
-- **Three modes: Socratic, cheerleader, dry and sarcastic.** Same job, different personalities, so people can pick what suits them.
+- **Three modes: Socratic, cheerleader, dry and sarcastic.** Same job, different personalities, so people can pick what suits them. Socratic is the default, since it's classic rubber ducking and fits debugging best.
 
-- **No AI by default; a large bank of lines instead.** Private, offline, free, instant and predictable. AI replies are an optional extra.
+- **No AI by default; a large bank of lines instead.** Private, offline, free, instant and predictable. AI replies might become an optional extra.
 
 - **npm package is `crumbs-duck`; the command is `crumbs`.**
 
-- **Stays still by default, with subtle idle movement only.** Constant motion is distracting while people focus.
+- **Stays still by default, with subtle idle movement.** Constant motion is distracting while people focus. A setting to turn on some additional idle and other motions may come later.
 
 - **No pop-ups.** Interrupting someone who's focused is a UX problem.
 
