@@ -13,3 +13,7 @@ npx --min-release-age=0 crumbs-duck
 ```
 
 This only affects that one command. Your setting stays on for everything else.
+
+## License
+
+Crumbs is released under the [MIT License](LICENSE).
