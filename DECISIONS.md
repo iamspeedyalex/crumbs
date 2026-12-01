@@ -28,7 +28,7 @@ The choices behind Crumbs and, where it helps, why they were made. Grouped by da
 
 - **Zsh support right after bash.** Rex launched on macOS first, so much of the Rex community is on Macs.
 
-- **Art is separate from logic, with anchor points per pose.** Lets the look change without touching behavior, makes interactions accurate, and enables community art packs.
+- **Art is separate from logic, with anchor points per pose.** Lets the look change without touching behavior, makes interactions accurate, and enables community pose packs.
 
 - **Built with Ink.** React in the terminal.
 
@@ -44,9 +44,9 @@ The choices behind Crumbs and, where it helps, why they were made. Grouped by da
 
 - **The home spot is a setting (left, center or right; top or bottom).** Fits wherever the pane sits in someone's layout and their own preference.
 
-- **Eating starts based on distance, not time.** Crumbs walks until its beak is within reach of the crumb, so the nom always lines up, whatever the landing spot, pane size or art pack. Each eating style has its own reach (tip reaches farther than peck), worked out from the beak anchor in the standing and eating poses. If the crumb lands within reach, Crumbs eats without walking.
+- **Eating starts based on distance, not time.** Crumbs walks until its beak is within reach of the crumb, so the nom always lines up, whatever the landing spot, pane size or pose pack. Each eating style has its own reach (tip reaches farther than peck), worked out from the beak anchor in the standing and eating poses. If the crumb lands within reach, Crumbs eats without walking.
 
-- **Movement is separate from the waddle.** Crumbs calculates its exact stopping spot as soon as the crumb lands (crumb position minus reach), then moves one column per tick until it's there. The waddle frames only alternate for looks and never decide distance. On arrival it switches straight to the standing pose. No gaps, no overshooting, in any pane or art pack. The walk home works the same way.
+- **Movement is separate from the waddle.** Crumbs calculates its exact stopping spot as soon as the crumb lands (crumb position minus reach), then moves one column per tick until it's there. The waddle frames only alternate for looks and never decide distance. On arrival it switches straight to the standing pose. No gaps, no overshooting, in any pane or pose pack. The walk home works the same way.
 
 - **Positions are stored as fractions and rounded only when drawn.** Gives smooth speeds, gentle easing in and out, and natural arcs and bounces, even though the screen is made of whole cells.
 
@@ -56,17 +56,17 @@ The choices behind Crumbs and, where it helps, why they were made. Grouped by da
 
 - **The duck is drawn with half-block characters and ANSI color, not plain ASCII art.** Each cell holds two square pixels, so the duck is a grid of colored squares instead of characters picked for their shape. Ink writes the color codes. The Phase 0 hello duck stays plain ASCII, since it's the simplest thing that works everywhere.
 
-- **A small fixed set of muted shades per duck type, about 6 to 8.** Gives a retro look, with detail coming from pixels, outlines and one light and one dark shade. Muted tones keep the duck from pulling attention away from other panes.
+- **A small fixed set of muted shades per color palette, about 6 to 8.** Gives a retro look, with detail coming from pixels, outlines and one light and one dark shade. Muted tones keep the duck from pulling attention away from other panes.
 
 - **Exact 24-bit colors, not the terminal's 16 theme colors.** The 16 basic colors change with each person's terminal theme, so the duck could come out the wrong color. 24-bit keeps it the same everywhere.
 
-- **Start with one duck type: phosphor white.** One glowing color in a few brightness levels, like the earliest computer screens. Calmer than a multi-color duck, and it doesn't distract from other panes. Get a working duck first; the other types come in layer 9.
+- **Start with one color palette: phosphor white.** One glowing color in a few brightness levels, like the earliest computer screens. Calmer than a multi-color duck, and it doesn't distract from other panes. Get a working duck first; the other color palettes come later.
 
-- **Drawings use color roles, not exact colors.** Roles: outline, beak outline, body, shadow, highlight, beak and feet, eye, eye glint, blush. In phosphor white each role is a brightness level of one color; in other duck types it can be a different color. Adding a duck type later is just a new palette, with no redrawing.
+- **Drawings use color roles, not exact colors.** Roles: outline, beak outline, body, shadow, highlight, beak and feet, eye, eye glint, blush. In phosphor white each role is a brightness level of one color; in other color palettes it can be a different color. Adding a color palette later needs no redrawing.
 
 - **The "big head" duck is the chosen design.** A big head about as large as the body, a large eye with a bright glint, a tiny beak and a dim blush spot: the classic tricks that make small pixel characters read as cute.
 
-- **Glow halo is a setting (on or off).** A ring of very dim pixels around the duck fakes the old screen glow, since terminals can't blur. It's worked out in code from the duck's shape, so no art pack has to draw it.
+- **Glow halo is a setting (on or off).** A ring of very dim pixels around the duck fakes the old screen glow, since terminals can't blur. It's worked out in code from the duck's shape, so no pose pack has to draw it.
 
 - **Brightness is fixed at full, with no setting.** Full brightness looked best, and one fewer setting keeps things simple.
 
@@ -80,7 +80,7 @@ The choices behind Crumbs and, where it helps, why they were made. Grouped by da
 
 - **The beak's outline has its own color role.** A flat style with no outlines can then hide the beak's outline while the body's edge stays body-colored, so the beak stays tiny in every look.
 
-- **Three duck types to keep: phosphor white (the default), flat yellow and shaded yellow.** All three looked good on the chosen duck. More duck types can still come later.
+- **Three color palettes to keep: phosphor white (the default), flat yellow and shaded yellow.** All three looked good on the chosen duck. More color palettes can still come later.
 
 - **The text box stays the same size, whatever the reply length.** It's as wide as the pane allows and always two lines tall, matching the earlier mockup: a thin, rounded, dim gray border with plain text inside. A box that grows and shrinks would push the duck around and feel jumpy.
 
@@ -104,7 +104,7 @@ The choices behind Crumbs and, where it helps, why they were made. Grouped by da
 
 - **A tester's name is never shared anywhere without their clear permission, asked for each place separately.** Being named can feel like putting their name on the product, and they have no control over whether it goes well. So permission is asked in the tester guide itself (where it's OK, and whether to use their name, a handle or "anonymous tester"), no answer means no, they can change their mind or be removed at any time, and the wording says "helped test", never that they vouch for Crumbs. Ask again before a launch shoutout, even if they agreed to a list earlier.
 
-- **The tiny text duck becomes the look of the Classic ASCII art style, which is opt-in only.** It's the first duck anyone saw (the hello script and the first posts), and some people will prefer it. Half-block pixel art stays both the default art style and the fallback, and phosphor white stays the default duck type. Classic ASCII is only ever chosen in the config. Each of its poses (blink, eating, waddle) gets drawn by hand in text, in layer 14 with the other art styles.
+- **The tiny text duck becomes the look of the Classic ASCII art style, which is opt-in only.** It's the first duck anyone saw (the hello script and the first posts), and some people will prefer it. Half-block pixel art stays both the default art style and the fallback, and phosphor white stays the default color palette. Classic ASCII is only ever chosen in the config. Each of its poses (blink, eating, waddle) gets drawn by hand in text, in layer 14 with the other art styles.
 
 ## 2026-11-28
 
@@ -141,3 +141,7 @@ The choices behind Crumbs and, where it helps, why they were made. Grouped by da
 - **Every privacy claim is tested before it's published, with automated tests in a standard, free test runner (to be chosen).** Privacy promises have to be true, and tests keep them true as the code changes.
 
 - **Reports, if built, go to public GitHub issues, not a private form.** A form would be more private from the public, but issues make the project more active, and the report holds only counts and line numbers that are safe to be public. The approval screen says plainly that issues are public.
+
+## 2026-12-01
+
+- **Plain names for the art parts.** A pose is one drawing; a pose pack is a group of poses in one art style; a color role labels a pixel; a color palette gives each color role a color. Plain names make Crumbs easier to follow without learning project jargon.
