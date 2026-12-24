@@ -19,5 +19,9 @@
     "tui",
     "duck",
     "developer-tools"
-  ]
+  ],
+  "dependencies": {
+    "ink": "^8.0.0",
+    "react": "^19.3.1"
+  }
 }
