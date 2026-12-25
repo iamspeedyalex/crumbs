@@ -4,8 +4,9 @@
   "description": "A rubber duck debugging companion for your terminal. Early version: Crumbs says hi.",
   "type": "module",
   "bin": {
-    "crumbs": "index.js"
+    "crumbs": "dist/cli.js"
   },
+  "engines": { "node": ">=22" },
   "scripts": {
     "build": "tsc"
   },
