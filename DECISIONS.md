@@ -145,3 +145,13 @@ The choices behind Crumbs and, where it helps, why they were made. Grouped by da
 ## 2026-12-01
 
 - **Plain names for the art parts.** A pose is one drawing; a pose pack is a group of poses in one art style; a color role labels a pixel; a color palette gives each color role a color. Plain names make Crumbs easier to follow without learning project jargon.
+
+## 2026-12-26
+
+- **Written in TypeScript.** Types catch mistakes before Crumbs runs, like a misspelled pose name or a color palette missing a color role, which would otherwise only show up as a broken duck on screen. TypeScript is only used while building, so people who install Crumbs get plain JavaScript.
+
+- **Requires Node 22 or newer.** Ink 8 needs it. The `engines` field in `package.json` says so, so npm warns anyone installing Crumbs on an older version, though the install still goes ahead.
+
+- **No React DevTools.** Ink can connect to React DevTools, a debugging app, while it runs, through an optional package. Crumbs leaves that package out, so it never opens that connection and the no-network rule stays true.
+
+- **Every dependency is checked before it's added.** It needs a permissive license that works with MIT (like MIT, ISC, BSD or Apache-2.0, not GPL), and nothing in it may connect to the internet on its own. That keeps Crumbs free to use and keeps the no-network rule true as it grows.
