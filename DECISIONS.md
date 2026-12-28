@@ -33,3 +33,7 @@ The main choices behind Crumbs and, where it helps, why they were made. Grouped 
 - **No React DevTools.** Ink can connect to React DevTools, a debugging app, while it runs, through an optional package. Crumbs leaves that package out, so it never opens that connection and the no-network rule stays true.
 
 - **Every dependency is checked before it's added.** It needs a permissive license that works with MIT (like MIT, ISC, BSD or Apache-2.0, not GPL), and nothing in it may connect to the internet on its own. That keeps Crumbs free to use and keeps the no-network rule true as it grows.
+
+## 2026-12-27
+
+- **Ships as one bundled file.** Crumbs is bundled with esbuild into a single file that includes Ink, React and everything else it uses, keeping only the code it actually needs, plus a file holding every bundled package's license. It installs and starts faster than separate packages, and its dependencies are frozen at build time, so a bad future version of one can't reach people through an install. The tradeoff: dependency fixes only reach people when Crumbs is rebuilt and released.
