@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Anchors, PoseKey, PosePack } from './pose-pack.js';
-import { checkKeyEntries } from './pose-pack-checks.js';
+import { checkKeyEntries, checkRowCharacters } from './pose-pack-checks.js';
 
 const key: PoseKey = {
   '.': null,
@@ -15,12 +15,12 @@ const anchors: Anchors = {
   ground: { x: 1, y: 1 },
 };
 
-/** Builds a small pose pack with the given key, for testing the checks. */
-function makePosePack(testKey: PoseKey): PosePack {
+/** Builds a small pose pack with the given key and rows, for testing the checks. */
+function makePosePack(testKey: PoseKey, rows: readonly string[] = ['.O.', 'OBO']): PosePack {
   return {
     key: testKey,
     poses: {
-      standing: { rows: ['.O.', 'OBO'], anchors },
+      standing: { rows, anchors },
     },
   };
 }
@@ -50,5 +50,37 @@ describe('checkKeyEntries', () => {
 
   it('reports every mistake, not just the first', () => {
     expect(checkKeyEntries(makePosePack({ ...key, ab: 'body', ' ': 'body' }))).toHaveLength(2);
+  });
+});
+
+describe('checkRowCharacters', () => {
+  it('finds no mistakes when every character is in the key', () => {
+    expect(checkRowCharacters(makePosePack(key))).toEqual([]);
+  });
+
+  it('reports a character that is not in the key, with where it is', () => {
+    expect(checkRowCharacters(makePosePack(key, ['.O.', 'OXO']))).toEqual([
+      'Pose "standing" at x 1, y 1: "X" is not in the key. Add it to the key or fix the drawing.',
+    ]);
+  });
+
+  it('reports a number that is not in the key', () => {
+    expect(checkRowCharacters(makePosePack(key, ['.0.', 'OBO']))).toEqual([
+      'Pose "standing" at x 1, y 0: "0" is not in the key. Add it to the key or fix the drawing.',
+    ]);
+  });
+
+  it('reports a lowercase letter when the key only has the uppercase one', () => {
+    expect(checkRowCharacters(makePosePack(key, ['.O.', 'ObO']))).toEqual([
+      'Pose "standing" at x 1, y 1: "b" is not in the key. Add it to the key or fix the drawing.',
+    ]);
+  });
+
+  it('reports a space in a row', () => {
+    expect(checkRowCharacters(makePosePack(key, ['.O.', 'O O']))).toHaveLength(1);
+  });
+
+  it('reports every mistake, not just the first', () => {
+    expect(checkRowCharacters(makePosePack(key, ['XO.', 'OBY']))).toHaveLength(2);
   });
 });
