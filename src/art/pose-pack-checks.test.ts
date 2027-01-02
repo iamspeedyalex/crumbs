@@ -40,7 +40,7 @@ describe('checkKeyEntries', () => {
 
   it('reports a space with a message saying what to do', () => {
     expect(checkKeyEntries(makePosePack({ ...key, ' ': 'body' }))).toEqual([
-      'Key entry " " must be exactly one visible character, not a space or tab.',
+      'Key entry " " is not allowed. Use one letter, digit or symbol from a US keyboard.',
     ]);
   });
 
@@ -50,6 +50,28 @@ describe('checkKeyEntries', () => {
 
   it('reports every mistake, not just the first', () => {
     expect(checkKeyEntries(makePosePack({ ...key, ab: 'body', ' ': 'body' }))).toHaveLength(2);
+  });
+
+  it('allows a plain keyboard symbol', () => {
+    expect(checkKeyEntries(makePosePack({ ...key, '#': 'body' }))).toEqual([]);
+  });
+
+  it('reports a letter with an accent', () => {
+    expect(checkKeyEntries(makePosePack({ ...key, '\u00E9': 'body' }))).toEqual([
+      'Key entry "\u00E9" is not allowed. Use one letter, digit or symbol from a US keyboard.',
+    ]);
+  });
+
+  it('reports a Greek letter that looks like an English one', () => {
+    expect(checkKeyEntries(makePosePack({ ...key, '\u039F': 'body' }))).toHaveLength(1);
+  });
+
+  it('reports an invisible character', () => {
+    expect(checkKeyEntries(makePosePack({ ...key, '\u200B': 'body' }))).toHaveLength(1);
+  });
+
+  it('reports a wide letter', () => {
+    expect(checkKeyEntries(makePosePack({ ...key, '\uFF21': 'body' }))).toHaveLength(1);
   });
 });
 
