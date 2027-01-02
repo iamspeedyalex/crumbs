@@ -59,8 +59,8 @@ describe('checkRowCharacters', () => {
   });
 
   it('reports a character that is not in the key, with where it is', () => {
-    expect(checkRowCharacters(makePosePack(key, ['.O.', 'OXO']))).toEqual([
-      'Pose "standing" at x 1, y 1: "X" is not in the key. Add it to the key or fix the drawing.',
+    expect(checkRowCharacters(makePosePack(key, ['.O.', 'OQO']))).toEqual([
+      'Pose "standing" at x 1, y 1: "Q" is not in the key. Add it to the key or fix the drawing.',
     ]);
   });
 
@@ -81,6 +81,13 @@ describe('checkRowCharacters', () => {
   });
 
   it('reports every mistake, not just the first', () => {
-    expect(checkRowCharacters(makePosePack(key, ['XO.', 'OBY']))).toHaveLength(2);
+    expect(checkRowCharacters(makePosePack(key, ['QO.', 'OBZ']))).toHaveLength(2);
+  });
+
+  it('reports each bad character in one row, with its own x', () => {
+    expect(checkRowCharacters(makePosePack(key, ['Q.Z', 'OBO']))).toEqual([
+      'Pose "standing" at x 0, y 0: "Q" is not in the key. Add it to the key or fix the drawing.',
+      'Pose "standing" at x 2, y 0: "Z" is not in the key. Add it to the key or fix the drawing.',
+    ]);
   });
 });
