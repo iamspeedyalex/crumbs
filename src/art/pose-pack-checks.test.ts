@@ -90,4 +90,21 @@ describe('checkRowCharacters', () => {
       'Pose "standing" at x 2, y 0: "Z" is not in the key. Add it to the key or fix the drawing.',
     ]);
   });
+
+  it('reports bad characters in different rows, with the right x and y', () => {
+    const posePack: PosePack = {
+      key,
+      poses: {
+        standing: {
+          rows: ['..O..', '.OQO.', '.OBO.', 'OBBBZ', '.OBO.', 'KO.O.'],
+          anchors,
+        },
+      },
+    };
+    expect(checkRowCharacters(posePack)).toEqual([
+      'Pose "standing" at x 2, y 1: "Q" is not in the key. Add it to the key or fix the drawing.',
+      'Pose "standing" at x 4, y 3: "Z" is not in the key. Add it to the key or fix the drawing.',
+      'Pose "standing" at x 0, y 5: "K" is not in the key. Add it to the key or fix the drawing.',
+    ]);
+  });
 });
